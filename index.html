@@ -26,13 +26,13 @@
         }
 
         .card {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             padding: 25px;
             border-radius: 25px;
             box-shadow: 0 15px 35px rgba(0,0,0,0.2);
             width: 90%;
-            max-width: 400px;
+            max-width: 380px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -42,15 +42,15 @@
 
         .title {
             font-family: 'Fredoka', sans-serif;
-            font-size: 38px;
+            font-size: 36px;
             color: #d63031;
             margin: 0 0 5px 0;
             text-transform: uppercase;
         }
 
-        /* Marathi Message Styling */
+        /* Marathi Message */
         .marathi-msg {
-            font-size: 16px;
+            font-size: 15px;
             color: #2d3436;
             font-weight: 700;
             margin-bottom: 15px;
@@ -70,15 +70,13 @@
             margin-bottom: 15px;
             box-shadow: 0 8px 15px rgba(0,0,0,0.15);
             background-color: #fab1a0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
 
         .gif-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
         }
 
         /* Physical Broken Heart Stage */
@@ -98,7 +96,7 @@
             transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        /* Split Left & Right Halves */
+        /* Split Halves */
         #left-piece {
             clip-path: inset(0 50% 0 0);
             -webkit-clip-path: inset(0 50% 0 0);
@@ -131,40 +129,37 @@
             100% { transform: scale(1); }
         }
 
-        /* Buttons Container */
+        /* Both buttons visible side-by-side by default */
         .btn-group {
             display: flex;
-            gap: 15px;
-            width: 100%;
+            gap: 12px;
             justify-content: center;
+            align-items: center;
+            width: 100%;
             min-height: 50px;
         }
 
         .btn {
             font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-            padding: 12px 25px;
+            font-size: 16px;
+            padding: 12px 20px;
             border: none;
             border-radius: 30px;
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-            transition: transform 0.2s;
+            white-space: nowrap;
         }
 
         #yes-btn {
             background-color: #00b894;
             color: white;
-            z-index: 100;
         }
 
         #no-btn {
             background-color: #d63031;
             color: white;
-            position: absolute;
-            transition: all 0.15s ease-out;
-            z-index: 999;
+            transition: top 0.15s ease-out, left 0.15s ease-out;
         }
-
     </style>
 </head>
 <body>
@@ -173,14 +168,14 @@
         <h1 class="title" id="main-title">SORRY! 🥺</h1>
         
         <div class="marathi-msg" id="msg-text">
-            बुटक्या... मी तुझा नवरा आहे, थोडं समजून घेत जा ना! 🥺❤️<br>
+          Butake... मी तुझा नवरा आहे, Maaf Kar Na Yaar! 🥺❤️<br>
             <span style="font-size: 13px; font-weight: 500; color: #636e72;">(Please forgive your Tom)</span>
         </div>
 
-        <!-- Tom and Jerry Image/GIF (Working Tenor URL) -->
+        <!-- Direct working Tenor GIF link -->
         <div class="gif-box">
             <img id="tj-gif" 
-                 src="https://media.tenor.com/c78n8aD0mCgAAAAC/tom-and-jerry-sad.gif" 
+                 src="https://media1.tenor.com/m/c78n8aD0mCgAAAAC/tom-and-jerry-sad.gif" 
                  alt="Sad Tom">
         </div>
 
@@ -191,41 +186,27 @@
             <div id="mended-heart">❤️</div>
         </div>
 
-        <!-- Buttons -->
-        <div class="btn-group" id="btn-group">
+        <!-- Buttons Container -->
+        <div class="btn-group">
             <button id="yes-btn" class="btn" onclick="forgiveTom()">Maf Kele! 🥰</button>
             <button id="no-btn" class="btn" onmouseover="runAway()" ontouchstart="runAway()" onclick="runAway()">Nahi Karaych 😤</button>
         </div>
     </div>
 
     <script>
-        window.onload = () => {
-            resetNoButtonPos();
-        };
-
-        function resetNoButtonPos() {
-            const noBtn = document.getElementById('no-btn');
-            const yesBtn = document.getElementById('yes-btn');
-            const rect = yesBtn.getBoundingClientRect();
-            
-            noBtn.style.left = (rect.right + 15) + 'px';
-            noBtn.style.top = rect.top + 'px';
-        }
-
-        // Fast Runaway "No" Button Logic
+        // Switches to position: fixed ONLY when touched/hovered, making it jump away
         function runAway() {
             const noBtn = document.getElementById('no-btn');
+            noBtn.style.position = 'fixed';
             
             const padding = 60;
             const newX = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
             const newY = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
 
-            noBtn.style.position = 'fixed';
             noBtn.style.left = `${Math.max(20, newX)}px`;
             noBtn.style.top = `${Math.max(20, newY)}px`;
         }
 
-        // Action when she clicks "Maf Kele! 🥰"
         function forgiveTom() {
             const leftPiece = document.getElementById('left-piece');
             const rightPiece = document.getElementById('right-piece');
@@ -236,15 +217,12 @@
             const noBtn = document.getElementById('no-btn');
             const yesBtn = document.getElementById('yes-btn');
 
-            // 1. Hide buttons
             noBtn.style.display = 'none';
             yesBtn.style.display = 'none';
 
-            // 2. Animate heart halves attaching
             leftPiece.style.transform = 'translateX(0px) rotate(0deg)';
             rightPiece.style.transform = 'translateX(0px) rotate(0deg)';
 
-            // 3. Complete mending transition
             setTimeout(() => {
                 leftPiece.style.opacity = '0';
                 rightPiece.style.opacity = '0';
@@ -253,10 +231,8 @@
                 mendedHeart.style.transform = 'scale(1)';
                 mendedHeart.style.animation = 'heartbeat 1s infinite';
 
-                // Switch GIF to happy Tom & Jerry hugging (Working Tenor URL)
-                gif.src = "https://media.tenor.com/6Xy1kL-B4vEAAAAC/tom-and-jerry-hug.gif";
+                gif.src = "https://media1.tenor.com/m/6Xy1kL-B4vEAAAAC/tom-and-jerry-hug.gif";
 
-                // Update text
                 title.innerText = "LOVE YOU! 😘";
                 title.style.color = "#00b894";
                 
