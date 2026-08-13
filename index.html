@@ -168,17 +168,13 @@
         <h1 class="title" id="main-title">SORRY! 🥺</h1>
         
         <div class="marathi-msg" id="msg-text">
-          Butake... मी तुझा नवरा आहे, Maaf Kar Na Yaar! 🥺❤️<br>
+            बुटक्या... मी तुझा नवरा आहे, Maaf Kar Na Yaar! 🥺❤️<br>
             <span style="font-size: 13px; font-weight: 500; color: #636e72;">(Please forgive your Tom)</span>
         </div>
 
-        <!-- Tom GIF with Referrer Policy and Fallback Handler -->
+        <!-- Loads local repository file -->
         <div class="gif-box">
-            <img id="tj-gif" 
-                 src="https://media.giphy.com/media/c78n8aD0mCgAAAAC/tom-and-jerry-sad.gif" 
-                 referrerpolicy="no-referrer"
-                 onerror="this.onerror=null; this.src='https://c.tenor.com/c78n8aD0mCgAAAAC/tom-and-jerry-sad.gif';"
-                 alt="Sad Tom">
+            <img id="tj-gif" src="sad-tom.gif" alt="Sad Tom">
         </div>
 
         <!-- Heart Half Pieces -->
@@ -196,15 +192,14 @@
     </div>
 
     <script>
-        // Strictly keeps the 'No' button INSIDE screen bounds when fleeing
+        // Runaway logic staying inside window boundaries
         function runAway() {
             const noBtn = document.getElementById('no-btn');
             noBtn.style.position = 'fixed';
             
             const btnWidth = noBtn.offsetWidth || 130;
             const btnHeight = noBtn.offsetHeight || 45;
-            
-            const padding = 20; // Safe inner padding from screen edge
+            const padding = 20;
             
             const maxX = window.innerWidth - btnWidth - padding;
             const maxY = window.innerHeight - btnHeight - padding;
@@ -240,7 +235,8 @@
                 mendedHeart.style.transform = 'scale(1)';
                 mendedHeart.style.animation = 'heartbeat 1s infinite';
 
-                gif.src = "https://media.giphy.com/media/6Xy1kL-B4vEAAAAC/tom-and-jerry-hug.gif";
+                // Switch to uploaded local happy GIF
+                gif.src = "happy-tom.gif";
 
                 title.innerText = "LOVE YOU! 😘";
                 title.style.color = "#00b894";
